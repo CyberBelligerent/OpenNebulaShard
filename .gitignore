@@ -1,0 +1,6 @@
+.project
+.classpath
+.codetogether.ignore
+
+target/
+.settings/

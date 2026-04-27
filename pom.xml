@@ -1,0 +1,75 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>ARCTIC</groupId>
+	<artifactId>OpenNebulaShard</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>OpenNebulaShard</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>ws.slink.thirdparty</groupId>
+			<artifactId>open-nebula-java-api</artifactId>
+			<version>6.0.0.2.1</version>
+		</dependency>
+		<dependency>
+			<groupId>ARCTIC-Back</groupId>
+			<artifactId>Shard</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>1.18.42</version>
+			<optional>true</optional>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.5.1</version>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+						<configuration>
+
+							<!-- Include transitive dependencies (xmlrpc,
+							ws-commons-util, etc.) -->
+							<shadedArtifactAttached>false</shadedArtifactAttached>
+							<createDependencyReducedPom>false</createDependencyReducedPom>
+
+							<!-- Keep your core API out of the plugin jar -->
+							<artifactSet>
+								<excludes>
+									<exclude>ARCTIC-Back:Shard</exclude>
+								</excludes>
+							</artifactSet>
+
+							<!-- Avoid META-INF signature collisions -->
+							<filters>
+								<filter>
+									<artifact>*:*</artifact>
+									<excludes>
+										<exclude>META-INF/*.SF</exclude>
+										<exclude>META-INF/*.DSA</exclude>
+										<exclude>META-INF/*.RSA</exclude>
+									</excludes>
+								</filter>
+							</filters>
+
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

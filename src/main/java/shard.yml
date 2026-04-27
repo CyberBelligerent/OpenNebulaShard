@@ -1,0 +1,16 @@
+class: com.rahman.opennebulashard.OpenNebulaShard
+version: 1.0
+
+config_settings:
+  endpoint:
+    type: "url"
+    required: true
+  username:
+    type: "string"
+    required: true
+  password:
+    type: "password"
+    required: true
+  image_datastore_id:
+    type: "string"
+    required: false
